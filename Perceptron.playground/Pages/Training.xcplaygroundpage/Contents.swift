@@ -39,9 +39,10 @@ struct Perceptron {
     func predict(_ inputs: [Double]) -> Int {
         precondition(inputs.count == weights.count, "Perceptron expects \(weights.count) inputs but received \(inputs.count)")
         // Calculate Dot Product
-        let weightedDotProduct = zip(inputs, weights)
-            .map { $0 * $1 }
-            .reduce(0, +)
+        var weightedDotProduct: Double = 0
+        for idx in 0..<weights.count {
+            weightedDotProduct += weights[idx] * inputs[idx]
+        }
         
         // Add bias
         let weightedSum = weightedDotProduct + bias
